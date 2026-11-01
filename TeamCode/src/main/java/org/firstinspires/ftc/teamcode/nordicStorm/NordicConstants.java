@@ -7,8 +7,8 @@ public class NordicConstants {
     // All names for the non-drivetrain hardware.
 
     public static final String intakeMotorName = "intake";
-    public static final String PollonShooterMotorName = "ShooterP";
-    public static final String NectureShooterMotorName = "ShooterN";
+    public static final String PollenShooterMotorName = "Shooter";
+    public static final String MoverMotorName = "mover";
     private static final PoseFactory p = PoseFactory.degrees();
     //public static final Pose redGoalPose = new Pose(137, 140, 0);
     public static final Pose redGoalPose = p.of(24, 24, 0);

@@ -42,14 +42,24 @@ public class PedroTeleop extends OpMode {
 //        );
 
         if (gamepad1.left_trigger > .5) {
-            grabber.in();
+            grabber.front();
         } else if (gamepad1.left_bumper){
-            grabber.out();
+            grabber.back();
         } else if (gamepad1.right_trigger >.5){
             grabber.shoot(gamepad1.right_trigger);
-            grabber.in();
+            grabber.front();
         }else {
             grabber.stop();
+        }
+        if (gamepad1.left_trigger > .5) {
+            grabber.front_up();
+        } else if (gamepad1.left_bumper){
+            grabber.back_up();
+        } else if (gamepad1.right_trigger >.5){
+            grabber.shoot(gamepad1.right_trigger);
+            grabber.front_up();
+        }else {
+            grabber.mover_stop();
         }
         if (gamepad1.right_trigger<.5){
             grabber.stop_shooter();
