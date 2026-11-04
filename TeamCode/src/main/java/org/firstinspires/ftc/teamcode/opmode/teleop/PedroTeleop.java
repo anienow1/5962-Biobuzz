@@ -48,6 +48,7 @@ public class PedroTeleop extends OpMode {
         } else if (gamepad1.right_trigger >.5){
             grabber.shoot(gamepad1.right_trigger);
             grabber.front();
+
         }else {
             grabber.stop();
         }
