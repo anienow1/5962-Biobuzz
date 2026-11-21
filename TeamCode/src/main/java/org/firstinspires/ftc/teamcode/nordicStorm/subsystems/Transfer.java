@@ -20,5 +20,4 @@ public class Transfer {
     public void mover_stop(){
         mover.setPower(0);
     }
-
 }
