@@ -1,7 +1,7 @@
 //package org.firstinspires.ftc.teamcode.nordicStorm;
-//
-////import com.bylazar.configurables.annotations.Configurable;
-////import com.bylazar.configurables.annotations.IgnoreConfigurable;
+
+//import com.bylazar.configurables.annotations.Configurable;
+//import com.bylazar.configurables.annotations.IgnoreConfigurable;
 //import com.pedropathing.math.Pose;
 //import java.util.HashMap;
 //import java.util.Map;
@@ -34,7 +34,7 @@
 //
 //    // IMPORTANT: This needs to be set at the beginning of every match
 //    public static NordicConstants.AllianceColor ALLIANCE_COLOR = NordicConstants.AllianceColor.RED;
-//
+
 //    // Shooter PID values
 //    //@IgnoreConfigurable
 //    public static double shooterP = 250;
