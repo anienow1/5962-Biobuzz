@@ -31,7 +31,7 @@ public class PedroTeleop extends OpMode {
     public void loop() {
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
+                -gamepad1.left_stick_x,
                 gamepad1.right_stick_x,
                 follower.pose().heading()
         );
@@ -42,12 +42,12 @@ public class PedroTeleop extends OpMode {
 //        );
 
         if (gamepad1.left_trigger > .5) {
-            grabber.front();
-        } else if (gamepad1.left_bumper){
             grabber.back();
+        } else if (gamepad1.left_bumper){
+            grabber.front();
         } else if (gamepad1.right_trigger >.5){
             grabber.shoot(gamepad1.right_trigger);
-            grabber.front();
+            grabber.back();
 
         }else {
             grabber.stop();
@@ -58,13 +58,13 @@ public class PedroTeleop extends OpMode {
             grabber.back_up();
         } else if (gamepad1.right_trigger >.5){
             grabber.shoot(gamepad1.right_trigger);
-            grabber.front_up();
         }else {
             grabber.mover_stop();
         }
         if (gamepad1.right_trigger<.5){
             grabber.stop_shooter();
         }
+
 
         Pose robotPose = follower.pose();
         telemetry.addData("position x",robotPose.x());

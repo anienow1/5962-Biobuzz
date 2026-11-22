@@ -16,10 +16,10 @@ public class Intake extends SubsystemBase {
         intake = hardware_map.get(DcMotorEx.class,intakeMotorName);
     }
     public void in(){
-        intake.setPower(.7);
+        intake.setPower(.8);
     }
     public void out(){
-        intake.setPower(-.7);
+        intake.setPower(-.8);
     }
     public void stop(){
         intake.setPower(0);

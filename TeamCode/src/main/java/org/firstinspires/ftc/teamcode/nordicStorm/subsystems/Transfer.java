@@ -12,10 +12,10 @@ public class Transfer {
         mover = hardwaremap.get(DcMotorEx.class,MoverMotorName);
     }
     public void up(){
-        mover.setPower(.7);
+        mover.setPower(.8);
     }
     public void down(){
-        mover.setPower(-.7);
+        mover.setPower(-.8);
     }
     public void mover_stop(){
         mover.setPower(0);
