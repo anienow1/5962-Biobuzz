@@ -22,9 +22,9 @@ public class BlueAuto extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     // Poses
-    private final Pose startPose = poseFactory.of(0, 141.5, 180);
-    private final Pose scorePose = poseFactory.of(12, 141.5, 180);
-    private final Pose parkPose = poseFactory.of(12, 117.5, 0);
+    private final Pose startPose = poseFactory.of(133, 8, 180);
+    private final Pose scorePose = poseFactory.of(127, 8, 180);
+    private final Pose parkPose = poseFactory.of(127, 26, 180);
 
     // Path methods
     private Path position1 () {

@@ -22,9 +22,9 @@ public class RedAuto extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     // Poses
-    private final Pose startPose = poseFactory.of(141.5, 0, 0);
-    private final Pose scorePose = poseFactory.of(141.5, 12, 0);
-    private final Pose parkPose = poseFactory.of(117.5, 12, 0);
+    private final Pose startPose = poseFactory.of(8, 131, 0);
+    private final Pose scorePose = poseFactory.of(16, 131, 0);
+    private final Pose parkPose = poseFactory.of(16, 106, 0);
 
     // Path methods
     private Path position1 () {

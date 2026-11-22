@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants;
 import org.firstinspires.ftc.teamcode.nordicStorm.subsystems.Un_Named;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp(name = "Blue")
+@TeleOp(name = "Blue Telop")
 public class PedroTeleop extends OpMode {
 
     private Follower follower;
@@ -24,7 +24,7 @@ public class PedroTeleop extends OpMode {
     public void init() {
         follower = Constants.create(hardwareMap);
         grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.BLUE);
-        follower.setPose(p.of(0,147.5,180));
+        follower.setPose(p.of(0,147.5,0));
     }
 
     @Override
