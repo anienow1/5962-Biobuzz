@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants;
 import org.firstinspires.ftc.teamcode.nordicStorm.subsystems.Un_Named;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp(name = "Example TeleOp")
+@TeleOp(name = "Blue Telop")
 public class PedroTeleop extends OpMode {
 
     private Follower follower;
@@ -23,8 +23,8 @@ public class PedroTeleop extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.RED);
-        follower.setPose(p.of(9,27.5,0));
+        grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.BLUE);
+        follower.setPose(p.of(0,147.5,0));
     }
 
     @Override
@@ -61,8 +61,20 @@ public class PedroTeleop extends OpMode {
         }else {
             grabber.mover_stop();
         }
-        if (gamepad1.right_trigger<.5){
+        if (gamepad1.right_trigger<.5) {
             grabber.stop_shooter();
+        }
+        if (gamepad1.dpad_left){
+            follower.setPose(p.of(0, 0, 90));
+        }
+        if (gamepad1.dpad_right){
+            follower.setPose(p.of(0, 0, 270));
+        }
+        if (gamepad1.dpad_up){
+            follower.setPose(p.of(0, 0,180));
+        }
+        if (gamepad1.dpad_down){
+            follower.setPose(p.of(0, 0, 0));
         }
 
 
@@ -75,4 +87,6 @@ public class PedroTeleop extends OpMode {
             follower.update();
         }
 
-    }
+
+
+}
