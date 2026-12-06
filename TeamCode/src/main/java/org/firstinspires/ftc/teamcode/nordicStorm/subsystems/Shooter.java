@@ -17,8 +17,8 @@ public class Shooter {
     }
 
     public void shoot_power(double power) {
-        shooter.setPower(power);
-        shooter2.setPower(power);
+        shooter.setPower(.9);
+        shooter2.setPower(.9);
     }
     public void shoot_stop(){
         shooter.setPower(0);
