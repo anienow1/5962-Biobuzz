@@ -7,14 +7,13 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
-import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants;
 import org.firstinspires.ftc.teamcode.nordicStorm.subsystems.Un_Named;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp(name = "Blue Telop")
-public class PedroTeleop extends OpMode {
+public class BlueTeleop extends OpMode {
 
     private Follower follower;
     private Un_Named grabber;

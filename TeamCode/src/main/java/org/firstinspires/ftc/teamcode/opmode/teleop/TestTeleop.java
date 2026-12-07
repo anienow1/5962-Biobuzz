@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.nordicStorm.subsystems.Un_Named;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp(name = "test TeleOp")
-public class PedroTeleop extends OpMode {
+public class TestTeleop extends OpMode {
 
     private Follower follower;
     private Un_Named grabber;
