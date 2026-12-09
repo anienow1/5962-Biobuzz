@@ -18,22 +18,24 @@ import org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants;
 
 
 
-    public class turret extends SubsystemBase {
+    public class Turret extends SubsystemBase {
 
 
         private final Follower follower;
-        private final PoseFactory factory;
 
-        public turret(HardwareMap hardwaremap, Follower follower) {
+
+
+
+        public Turret(HardwareMap hardwaremap, Follower follower) {
 
 
             turret = String.valueOf(hardwaremap.get(DcMotorEx.class, NordicConstants.turret));
 
             this.follower = follower;
-            factory = PoseFactory.degrees();
+
         }
 
-        @Override
+
         public void periodic() {
 
 
