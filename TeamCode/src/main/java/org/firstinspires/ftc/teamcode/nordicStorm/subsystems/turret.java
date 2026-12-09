@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.nordicStorm.subsystems;
 
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.ShooterMotorName;
+import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.turret;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -10,25 +10,24 @@ import com.pedropathing.api.PoseFactory;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants;
 
-public class Turret extends SubsystemBase {
-    private final DcMotorEx turret;
-    private final Follower follower;
 
-    public Turret(DcMotorEx turret, Follower follower) {
-        this.turret = turret;
-        this.follower = follower;
-    }
+
+
+
+
 
     public class turret extends SubsystemBase {
 
-        private final DcMotorEx turret;
+
         private final Follower follower;
         private final PoseFactory factory;
 
         public turret(HardwareMap hardwaremap, Follower follower) {
 
-            turret = hardwaremap.get(DcMotorEx.class, ShooterMotorName);
+
+            turret = String.valueOf(hardwaremap.get(DcMotorEx.class, NordicConstants.turret));
 
             this.follower = follower;
             factory = PoseFactory.degrees();
@@ -67,4 +66,4 @@ public class Turret extends SubsystemBase {
         }
     }
 
-}
+

@@ -9,7 +9,7 @@ public class Un_Named {
     private final Intake intake  ;
     private final Shooter shooter;
     private final Transfer mover;
-    public Un_Named(HardwareMap hardwaremap, NordicConstants.AllianceColor color){
+    public Un_Named(HardwareMap hardwaremap, NordicConstants.AllianceColor RED){
         intake=new Intake(hardwaremap);
         shooter=new Shooter(hardwaremap);
         mover=new Transfer(hardwaremap);
