@@ -9,14 +9,13 @@ public class Un_Named {
     private final Intake intake  ;
     private final Shooter shooter;
     private final Transfer mover;
-    public Un_Named(HardwareMap hardwaremap, NordicConstants.AllianceColor RED, Turret turret){
+    public Un_Named(HardwareMap hardwaremap, NordicConstants.AllianceColor RED){
         intake=new Intake(hardwaremap);
         shooter=new Shooter(hardwaremap);
         mover=new Transfer(hardwaremap);
-        this.turret = turret;
     }
-    public void con() {
- turret.periodic();
+    public void turret(){
+        turret.periodic();
     }
     public void front(){
         intake.in();
@@ -28,7 +27,7 @@ public class Un_Named {
         intake.stop();
     }
     public void shoot(double power){
-        shooter.shoot_power(power);
+        shooter.shoot_power(.9);
     }
     public void stop_shooter(){
         shooter.shoot_stop();

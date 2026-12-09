@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmode.teleop;
 
+import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.turret;
+
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -28,7 +30,7 @@ public class BlueTeleop extends OpMode {
 
     @Override
     public void loop() {
-        DrivePowers powers = ManualDrive.fieldCentric(
+        ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
                 gamepad1.right_stick_x,
@@ -62,6 +64,9 @@ public class BlueTeleop extends OpMode {
         }
         if (gamepad1.right_trigger<.5) {
             grabber.stop_shooter();
+        }
+        if (gamepad1.right_trigger >.5){
+            turret.flurret(gamepad1.right_trigger)
         }
         if (gamepad1.dpad_left){
             follower.setPose(p.of(0, 0, 90));
