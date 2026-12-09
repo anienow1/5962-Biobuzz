@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants;
 
 public class Un_Named {
+    //private final Turret turret;
     private final Intake intake  ;
     private final Shooter shooter;
     private final Transfer mover;
@@ -13,6 +14,9 @@ public class Un_Named {
         shooter=new Shooter(hardwaremap);
         mover=new Transfer(hardwaremap);
     }
+    //public void aim(){
+
+
     public void front(){
         intake.in();
     }
