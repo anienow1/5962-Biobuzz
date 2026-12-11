@@ -8,16 +8,19 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Transfer {
     private final DcMotorEx mover;
 
-    Transfer(HardwareMap hardwaremap){
-        mover = hardwaremap.get(DcMotorEx.class,MoverMotorName);
+    Transfer(HardwareMap hardwaremap) {
+        mover = hardwaremap.get(DcMotorEx.class, MoverMotorName);
     }
-    public void up(){
+
+    public void up() {
         mover.setPower(.8);
     }
-    public void down(){
+
+    public void down() {
         mover.setPower(-.8);
     }
-    public void mover_stop(){
+
+    public void mover_stop() {
         mover.setPower(0);
     }
 }

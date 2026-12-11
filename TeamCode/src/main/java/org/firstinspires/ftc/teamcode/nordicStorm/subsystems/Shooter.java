@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.nordicStorm.subsystems;
 
+import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.MoverMotorName;
 
 import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.ShooterMotorName;
 
@@ -10,8 +11,8 @@ public class Shooter {
     private final DcMotorEx shooter;
 
 
-    public Shooter(HardwareMap hardwaremap){
-        shooter = hardwaremap.get(DcMotorEx.class,ShooterMotorName);
+    public Shooter(HardwareMap hardwaremap) {
+        shooter = hardwaremap.get(DcMotorEx.class, ShooterMotorName);
 
     }
 
@@ -19,7 +20,8 @@ public class Shooter {
         shooter.setPower(.9);
 
     }
-    public void shoot_stop(){
+
+    public void shoot_stop() {
         shooter.setPower(0);
     }
 }

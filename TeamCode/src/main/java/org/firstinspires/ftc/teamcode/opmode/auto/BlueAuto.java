@@ -27,11 +27,11 @@ public class BlueAuto extends OpMode {
     private final Pose parkPose = poseFactory.of(127, 26, 180);
 
     // Path methods
-    private Path position1 () {
+    private Path position1() {
         return line(startPose, scorePose).linear(startPose, scorePose);
     }
 
-    private Path park(){
+    private Path park() {
         return line(scorePose, parkPose).linear(scorePose, parkPose);
     }
 

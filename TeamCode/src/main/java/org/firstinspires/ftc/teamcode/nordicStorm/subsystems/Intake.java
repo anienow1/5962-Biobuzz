@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Intake extends SubsystemBase {
 
-    private final DcMotorEx intake ;
+    private final DcMotorEx intake;
 
 // a
     public Intake (HardwareMap hardware_map){

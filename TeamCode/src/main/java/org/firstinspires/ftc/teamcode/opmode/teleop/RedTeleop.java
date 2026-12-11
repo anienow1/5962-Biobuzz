@@ -18,12 +18,13 @@ public class RedTeleop extends OpMode {
     private Follower follower;
     private Un_Named grabber;
     private final PoseFactory p = PoseFactory.degrees();
-//    private
+
+    //    private
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
         grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.RED);
-        follower.setPose(p.of(147.5,0,180));
+        follower.setPose(p.of(147.5, 7.5, 180));
     }
 
     @Override
@@ -32,8 +33,7 @@ public class RedTeleop extends OpMode {
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
                 gamepad1.right_stick_x,
-                follower.pose().heading()
-        );
+                follower.pose().heading());
 //        follower.manual(
 //                -gamepad1.left_stick_y,
 //                gamepad1.left_stick_x,
@@ -42,48 +42,51 @@ public class RedTeleop extends OpMode {
 
         if (gamepad1.left_trigger > .5) {
             grabber.back();
-        } else if (gamepad1.left_bumper){
+        } else if (gamepad1.left_bumper) {
             grabber.front();
-        } else if (gamepad1.right_trigger >.5){
+        } else if (gamepad1.right_trigger > .5) {
             grabber.shoot(gamepad1.right_trigger);
             grabber.back();
 
-        }else {
+        } else {
             grabber.stop();
+        }
+        if (gamepad1.right_trigger > .5) {
+            grabber.Aim();
         }
         if (gamepad1.left_trigger > .5) {
             grabber.front_up();
-        } else if (gamepad1.left_bumper){
+        } else if (gamepad1.left_bumper) {
             grabber.back_up();
-        } else if (gamepad1.right_trigger >.5){
+        } else if (gamepad1.right_trigger > .5) {
             grabber.shoot(gamepad1.right_trigger);
-        }else {
+        } else {
             grabber.mover_stop();
         }
-        if (gamepad1.right_trigger<.5){
+        if (gamepad1.right_trigger < .5) {
             grabber.stop_shooter();
         }
-        if (gamepad1.dpad_left){
+        if (gamepad1.dpad_left) {
             follower.setPose(p.of(0, 0, 270));
         }
-        if (gamepad1.dpad_right){
+        if (gamepad1.dpad_right) {
             follower.setPose(p.of(0, 0, 90));
         }
-        if (gamepad1.dpad_up){
-            follower.setPose(p.of(0, 0,0));
+        if (gamepad1.dpad_up) {
+            follower.setPose(p.of(0, 0, 0));
         }
-        if (gamepad1.dpad_down){
+        if (gamepad1.dpad_down) {
             follower.setPose(p.of(0, 0, 180));
         }
 
 
         Pose robotPose = follower.pose();
-        telemetry.addData("position x",robotPose.x());
-        telemetry.addData("position y",robotPose.y());
-        telemetry.addData("position heading",robotPose.heading());
+        telemetry.addData("position x", robotPose.x());
+        telemetry.addData("position y", robotPose.y());
+        telemetry.addData("position heading", robotPose.heading());
 
-            follower.manual(powers);
-            follower.update();
-        }
-
+        follower.manual(powers);
+        follower.update();
     }
+
+}

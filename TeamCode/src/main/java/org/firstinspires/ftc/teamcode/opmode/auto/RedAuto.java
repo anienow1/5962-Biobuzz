@@ -27,11 +27,11 @@ public class RedAuto extends OpMode {
     private final Pose parkPose = poseFactory.of(16, 106, 0);
 
     // Path methods
-    private Path position1 () {
+    private Path position1() {
         return line(startPose, scorePose).linear(startPose, scorePose);
     }
 
-    private Path park(){
+    private Path park() {
         return line(scorePose, parkPose).linear(scorePose, parkPose);
     }
 
