@@ -6,21 +6,21 @@ import org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants;
 
 
 public class Un_Named {
-    private final Turret follower;
+    //private final Turret follower;
     private final Intake intake;
     private final Shooter shooter;
     private final Transfer mover;
 
     public Un_Named(HardwareMap hardwaremap, NordicConstants.AllianceColor RED) {
-        follower = new Turret(hardwaremap);
+        //follower = new Turret(hardwaremap);
         intake = new Intake(hardwaremap);
         shooter = new Shooter(hardwaremap);
         mover = new Transfer(hardwaremap);
     }
 
-    public void Aim() {
-        follower.periodic();
-    }
+    //public void Aim() {
+    //    follower.periodic();
+    //}
 
     public void front() {
         intake.in();

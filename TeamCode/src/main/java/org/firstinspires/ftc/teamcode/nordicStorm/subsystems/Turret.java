@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.nordicStorm.subsystems;
 
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.intakeMotorName;
+import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.TurretMotorName;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -12,12 +12,12 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Turret {
     private final DcMotorEx turret;
-    private Follower follower;
-    private String TurretMotorName;
+    private final Follower follower;
+    //private String TurretMotorName;
 
-    public Turret (HardwareMap hardware_map){
-        this.turret = hardwareMap.get(DcMotorEx.class,TurretMotorName);
-        follower = (Follower) hardware_map.get(DcMotorEx.class,TurretMotorName);
+    public Turret(HardwareMap hardware_map) {
+        this.turret = hardwareMap.get(DcMotorEx.class, TurretMotorName);
+        follower = (Follower) hardware_map.get(DcMotorEx.class, TurretMotorName);
     }
 
     public void periodic() {

@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.nordicStorm.subsystems;
 
-import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.MoverMotorName;
-
 import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.ShooterMotorName;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;

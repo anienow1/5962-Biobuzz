@@ -2,14 +2,12 @@ package org.firstinspires.ftc.teamcode.opmode.teleop;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.pedropathing.drivetrain.DrivePowers;
-import com.pedropathing.follower.ManualDrive;
 
 import org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants;
-import org.firstinspires.ftc.teamcode.nordicStorm.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.nordicStorm.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.nordicStorm.subsystems.Un_Named;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -26,7 +24,7 @@ public class BlueTeleop extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.BLUE);
+        //grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.BLUE);
         turret = new Turret(hardwareMap);
         follower.setPose(p.of(7.5, 147.5, 0));
     }

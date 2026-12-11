@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.nordicStorm.subsystems;
 import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.intakeMotorName;
 
 import com.arcrobotics.ftclib.command.SubsystemBase;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -11,17 +10,20 @@ public class Intake extends SubsystemBase {
 
     private final DcMotorEx intake;
 
-// a
-    public Intake (HardwareMap hardware_map){
-        intake = hardware_map.get(DcMotorEx.class,intakeMotorName);
+
+    public Intake(HardwareMap hardware_map) {
+        intake = hardware_map.get(DcMotorEx.class, intakeMotorName);
     }
-    public void in(){
+
+    public void in() {
         intake.setPower(.8);
     }
-    public void out(){
+
+    public void out() {
         intake.setPower(-.8);
     }
-    public void stop(){
+
+    public void stop() {
         intake.setPower(0);
     }
 
