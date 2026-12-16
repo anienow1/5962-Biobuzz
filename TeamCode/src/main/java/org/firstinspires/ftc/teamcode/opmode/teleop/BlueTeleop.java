@@ -24,7 +24,7 @@ public class BlueTeleop extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        //grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.BLUE);
+        grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.BLUE);
         turret = new Turret(hardwareMap);
         follower.setPose(p.of(7.5, 147.5, 0));
     }

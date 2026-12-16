@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants;
+import org.firstinspires.ftc.teamcode.nordicStorm.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.nordicStorm.subsystems.Un_Named;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -17,6 +18,7 @@ public class RedTeleop extends OpMode {
 
     private Follower follower;
     private Un_Named grabber;
+    private Turret turret;
     private final PoseFactory p = PoseFactory.degrees();
 
     //    private
