@@ -10,6 +10,7 @@ public class NordicConstants {
     public static final String ShooterMotorName = "shooter";
     public static final String TurretMotorName = "turret";
     public static final String MoverMotorName = "mover";
+    public static final String followerMotorName = "follower";
     public static final Pose blueGoalPose = new Pose(7, 140, 0);
     private static final PoseFactory p = PoseFactory.degrees();
     //public static final Pose redGoalPose = new Pose(137, 140, 0);
