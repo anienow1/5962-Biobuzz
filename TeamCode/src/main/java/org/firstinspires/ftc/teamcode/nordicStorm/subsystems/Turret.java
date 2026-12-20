@@ -20,7 +20,7 @@ public class Turret {
         this.turret = hardwareMap.get(DcMotorEx.class, TurretMotorName);
         follower = (Follower) hardware_map.get(DcMotorEx.class, followerMotorName);
     }
-
+// g
     public void periodic() {
 
         Pose robotPose = follower.pose();
