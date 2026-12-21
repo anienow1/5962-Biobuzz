@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class BlueTeleop extends OpMode {
 
     private Follower follower;
-    private Un_Named grabber;
+    private Un_Named rob;
     private Turret turret;
     private final PoseFactory p = PoseFactory.degrees();
 
@@ -24,7 +24,7 @@ public class BlueTeleop extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.BLUE);
+        rob = new Un_Named(this, NordicConstants.AllianceColor.BLUE);
         turret = new Turret(hardwareMap);
         follower.setPose(p.of(7.5, 147.5, 0));
     }
@@ -33,7 +33,7 @@ public class BlueTeleop extends OpMode {
     public void loop() {
         ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
-                -gamepad1.left_stick_x,
+                gamepad1.left_stick_x,
                 gamepad1.right_stick_x,
                 follower.pose().heading()
         );
@@ -44,27 +44,27 @@ public class BlueTeleop extends OpMode {
 //        );
 
         if (gamepad1.left_trigger > .5) {
-            grabber.back();
+            rob.in();
         } else if (gamepad1.left_bumper) {
-            grabber.front();
+            rob.front();
         } else if (gamepad1.right_trigger > .5) {
-            grabber.shoot(gamepad1.right_trigger);
-            grabber.back();
+            rob.shoot(gamepad1.right_trigger);
+            rob.in();
 
         } else {
-            grabber.stop();
+            rob.stop();
         }
         if (gamepad1.left_trigger > .5) {
-            grabber.front_up();
+            rob.front_up();
         } else if (gamepad1.left_bumper) {
-            grabber.back_up();
+            rob.in_up();
         } else if (gamepad1.right_trigger > .5) {
-            grabber.shoot(gamepad1.right_trigger);
+            rob.shoot(gamepad1.right_trigger);
         } else {
-            grabber.mover_stop();
+            rob.mover_stop();
         }
         if (gamepad1.right_trigger < .5) {
-            grabber.stop_shooter();
+            rob.stop_shooter();
         }
         if (gamepad1.right_trigger > .5) {
             turret.periodic();

@@ -25,7 +25,7 @@ public class RedTeleop extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.RED);
+        grabber = new Un_Named(this, NordicConstants.AllianceColor.RED);
         turret = new Turret(hardwareMap);
         follower.setPose(p.of(147.5, 7.5, 180));
     }
@@ -34,7 +34,7 @@ public class RedTeleop extends OpMode {
     public void loop() {
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
-                -gamepad1.left_stick_x,
+                gamepad1.left_stick_x,
                 gamepad1.right_stick_x,
                 follower.pose().heading());
 //        follower.manual(

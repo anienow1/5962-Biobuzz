@@ -23,7 +23,7 @@ public class TestTeleop extends OpMode {
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
-        grabber = new Un_Named(hardwareMap, NordicConstants.AllianceColor.RED);
+        grabber = new Un_Named(this, NordicConstants.AllianceColor.RED);
         follower.setPose(p.of(9, 27.5, 0));
     }
 
@@ -31,7 +31,7 @@ public class TestTeleop extends OpMode {
     public void loop() {
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
-                -gamepad1.left_stick_x,
+                gamepad1.left_stick_x,
                 gamepad1.right_stick_x,
                 follower.pose().heading()
         );

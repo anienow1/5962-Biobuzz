@@ -1,56 +1,27 @@
 package org.firstinspires.ftc.teamcode.nordicStorm.subsystems;
 
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants;
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 
 public class Un_Named {
-    //private final Turret follower;
-    private final Intake intake;
-    private final Shooter shooter;
-    private final Transfer mover;
+    public final Turret turret;
+    public final F1 d_Train;
+    public final Intake intake;
+    public final Shooter shooter;
+    public final Transfer mover;
+    public final HardwareMap hardware_map;
+    public final Telemetry tele;
 
-    public Un_Named(HardwareMap hardwaremap, NordicConstants.AllianceColor RED) {
-        //follower = new Turret(hardwaremap);
-        intake = new Intake(hardwaremap);
-        shooter = new Shooter(hardwaremap);
-        mover = new Transfer(hardwaremap);
-    }
-
-    //public void Aim() {
-    //    follower.periodic();
-    //}
-
-    public void front() {
-        intake.in();
-    }
-
-    public void back() {
-        intake.out();
-    }
-
-    public void stop() {
-        intake.stop();
-    }
-
-    public void shoot(double power) {
-        shooter.shoot_power(.9);
-    }
-
-    public void stop_shooter() {
-        shooter.shoot_stop();
-    }
-
-    public void front_up() {
-        mover.up();
-    }
-
-    public void back_up() {
-        mover.down();
-    }
-
-    public void mover_stop() {
-        mover.mover_stop();
+    public Un_Named(OpMode opmode) {
+        hardware_map = opmode.hardwareMap;
+        intake = new Intake(hardware_map);
+        shooter = new Shooter(hardware_map);
+        mover = new Transfer(hardware_map);
+        turret = new Turret(hardware_map);
+        d_Train = new F1(hardware_map);
+        tele = opmode.telemetry;
     }
 }

@@ -1,13 +1,15 @@
 package org.firstinspires.ftc.teamcode.nordicStorm.subsystems;
 
+import static com.pedropathing.ivy.commands.Commands.infinite;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.intakeMotorName;
 
-import com.arcrobotics.ftclib.command.SubsystemBase;
+import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-public class Intake extends SubsystemBase {
-
+public class Intake {
+    private double speed = 0;
     private final DcMotorEx intake;
 
 
@@ -15,16 +17,21 @@ public class Intake extends SubsystemBase {
         intake = hardware_map.get(DcMotorEx.class, intakeMotorName);
     }
 
-    public void in() {
-        intake.setPower(.8);
+    public Command in() {
+        return instant(() -> speed = .8).requiring(intake);
     }
 
-    public void out() {
-        intake.setPower(-.8);
+    public Command out() {
+        return instant(() -> speed = -.8).requiring(intake);
     }
 
-    public void stop() {
-        intake.setPower(0);
+    public Command stop() {
+        return instant(() -> speed = .8).requiring(intake);
     }
 
+    public Command periodic() {
+        return infinite(() -> {
+            intake.setPower(speed);
+        });
+    }
 }
