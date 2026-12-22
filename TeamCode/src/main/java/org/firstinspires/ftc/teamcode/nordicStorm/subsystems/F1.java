@@ -16,7 +16,7 @@ public class F1 {
     public F1(HardwareMap hardware_map) {
         follower = Constants.create(hardware_map);
     }
-//p
+
     public void set_st_pose() {
         if (NordicConstants.Alliance.color == NordicConstants.Alliance.RED) {
 follower.setPose(new Pose(0,0,0));
