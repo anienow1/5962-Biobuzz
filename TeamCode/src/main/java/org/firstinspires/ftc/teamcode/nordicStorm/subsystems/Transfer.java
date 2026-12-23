@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.nordicStorm.subsystems;
 
 import static com.pedropathing.ivy.commands.Commands.infinite;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static org.firstinspires.ftc.teamcode.nordicStorm.NordicConstants.MoverMotorName;
 
 import com.pedropathing.ivy.Command;
@@ -15,16 +16,16 @@ public class Transfer {
         mover = hardwaremap.get(DcMotorEx.class, MoverMotorName);
     }
 
-    public void up() {
-        speed = .8;
+    public Command up() {
+        return instant(() -> speed = .8).requiring(mover);
     }
 
-    public void down() {
-        speed = -.8;
+    public Command down() {
+        return instant(() -> speed = -.8).requiring(mover);
     }
 
-    public void mover_stop() {
-        speed = 0;
+    public Command stop() {
+        return instant(() -> speed = 0).requiring(mover);
     }
 
     public Command periodic() {
